@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
+import { FIXED_EVENTS } from "@/lib/events";
 
 const CHANNEL_ACCESS_TOKEN = process.env.LINE_CHANNEL_ACCESS_TOKEN!;
 
@@ -9,8 +10,6 @@ function verifySignature(body: string, signature: string): boolean {
     .createHmac('SHA256', secret)
     .update(body)
     .digest('base64')
-  console.log('Expected:', hash)
-  console.log('Received:', signature)
   return hash === signature
 }
 
@@ -26,41 +25,58 @@ async function replyMessage(replyToken: string, text: string) {
       messages: [{ type: "text", text }],
     }),
   });
-  console.log("replyMessage status:", res.status);
   if (!res.ok) {
-    const err = await res.text();
-    console.error("replyMessage error:", err);
+    console.error("replyMessage error:", await res.text());
   }
 }
 
+function getUpcomingEvents(): string[] {
+  const now = new Date();
+  const jst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  const mm = String(jst.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(jst.getUTCDate()).padStart(2, "0");
+  const today = `${mm}-${dd}`;
+
+  // 今日から2週間以内のイベントを取得
+  const upcoming: { date: string; message: string }[] = [];
+  for (const event of FIXED_EVENTS) {
+    const [eMM, eDD] = event.date.split("-").map(Number);
+    const eventDate = new Date(Date.UTC(jst.getUTCFullYear(), eMM - 1, eDD));
+    const todayDate = new Date(Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate()));
+    const diff = (eventDate.getTime() - todayDate.getTime()) / (1000 * 60 * 60 * 24);
+    if (diff >= 0 && diff <= 14) {
+      upcoming.push(event);
+    }
+  }
+  return upcoming.map(e => e.message);
+}
+
 async function handleMessage(replyToken: string, text: string) {
-  // まずはKV無しで基本応答のみ
   if (text === "ヘルプ" || text === "help") {
     await replyMessage(
       replyToken,
       "そろそろbot の使い方\n\n" +
-        "季節のイベントを自動でお知らせします。\n\n" +
-        "【コマンド】\n" +
-        "「登録」… 自分だけのイベントを追加（準備中）\n" +
-        "「確認」… 登録済みイベントの一覧（準備中）\n" +
-        "「削除」… イベントを削除（準備中）\n" +
-        "「ヘルプ」… この説明を表示"
+        "友だち追加するだけでOK！\n" +
+        "季節のイベントを「そろそろ」のタイミングで毎朝9時にお届けします。\n\n" +
+        "「次のイベント」… 直近のお知らせを確認"
     );
     return;
   }
 
-  if (text === "登録" || text === "確認" || text === "削除") {
-    await replyMessage(
-      replyToken,
-      "この機能は現在準備中です。\nもう少しお待ちください！"
-    );
+  if (text === "次のイベント" || text === "次") {
+    const upcoming = getUpcomingEvents();
+    if (upcoming.length === 0) {
+      await replyMessage(replyToken, "直近2週間のお知らせはありません。\nまた時期が来たらお届けしますね。");
+    } else {
+      await replyMessage(replyToken, upcoming.join("\n\n"));
+    }
     return;
   }
 
   // デフォルト応答
   await replyMessage(
     replyToken,
-    "そろそろbot です。\n\n季節のイベントを「そろそろ」のタイミングでお知らせします。\n\n「ヘルプ」と送ると使い方を確認できます。"
+    "そろそろbot です。\n\n季節のイベントを「そろそろ」のタイミングでお知らせします。\n友だち追加するだけでOK！毎朝9時にお届け。\n\n「次のイベント」… 直近のお知らせを確認\n「ヘルプ」… 使い方"
   );
 }
 
@@ -76,25 +92,24 @@ export async function POST(req: NextRequest) {
     const body = Buffer.from(buf).toString('utf-8')
     const signature = req.headers.get('x-line-signature') || ''
 
-    console.log("Webhook received, body length:", body.length);
-
     if (!verifySignature(body, signature)) {
-      console.error("Signature verification failed");
       return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
     }
-
-    console.log("Signature verified OK");
 
     const data = JSON.parse(body);
     const events = data.events || [];
 
-    console.log("Events count:", events.length);
-
     for (const event of events) {
-      console.log("Event type:", event.type);
-      const userId = event.source?.userId;
-      if (!userId) continue;
-
+      if (event.type === "follow") {
+        await replyMessage(
+          event.replyToken,
+          "友だち追加ありがとうございます！\n\n" +
+            "そろそろbot は、季節のイベントを「そろそろ準備しなきゃ」のタイミングでお届けするbotです。\n\n" +
+            "毎朝9時に、お正月・バレンタイン・GW・お盆・クリスマスなど27のイベントを自動でお知らせします。\n\n" +
+            "設定も登録も不要。届くのを待つだけでOKです！\n\n" +
+            "「次のイベント」と送ると、直近のお知らせを確認できます。"
+        );
+      }
       if (event.type === "message" && event.message?.type === "text") {
         await handleMessage(event.replyToken, event.message.text.trim());
       }

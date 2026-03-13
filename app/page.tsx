@@ -57,7 +57,7 @@ export default function Home() {
           {[
             { icon: "📅", title: "季節のイベント", desc: "27の季節イベントを内蔵。お正月、バレンタイン、GW、お盆、クリスマス…" },
             { icon: "🔔", title: "ちょうどいい通知", desc: "「準備するならこのタイミング」を逆算して、毎朝9時にLINEでお届け。" },
-            { icon: "✏️", title: "カスタム登録", desc: "自分だけのイベントも追加OK。誕生日、記念日、推しのライブ…何でも。" },
+            { icon: "👋", title: "追加するだけ", desc: "友だち追加するだけでOK。設定も登録も不要。届くのを待つだけ。" },
           ].map((item) => (
             <div key={item.title} style={{
               background: LIGHT_CARD,
@@ -114,9 +114,7 @@ export default function Home() {
         </h2>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           {[
-            { cmd: "登録", desc: "自分だけのイベントを追加します。\n「MM-DD イベント名 X日前」の形式で入力。" },
-            { cmd: "確認", desc: "登録済みのイベント一覧を表示します。" },
-            { cmd: "削除", desc: "登録したイベントを削除します。\n番号を選んで削除。" },
+            { cmd: "次のイベント", desc: "直近2週間のお知らせを確認できます。" },
             { cmd: "ヘルプ", desc: "使い方を表示します。" },
           ].map((item) => (
             <div key={item.cmd} style={{
