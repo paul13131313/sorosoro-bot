@@ -1,8 +1,10 @@
 export default function Home() {
   const LINE_GREEN = "#06C755";
-  const DARK_BG = "#1a1a2e";
-  const DARK_CARD = "#16213e";
-  const LINE_ADD_URL = "https://lin.ee/XXXXXXXXX"; // TODO: LINE友だち追加URL
+  const LIGHT_BG = "#f7f8fa";
+  const LIGHT_CARD = "#ffffff";
+  const TEXT_PRIMARY = "#1a1a1a";
+  const TEXT_SECONDARY = "#666666";
+  const LINE_ADD_URL = "https://line.me/R/ti/p/@350skezb";
 
   const notifications = [
     { date: "12月20日", text: "そろそろ、お正月の準備をしませんか？\n年賀状、大掃除、おせちの手配。年末はあっという間に来ます。" },
@@ -13,19 +15,19 @@ export default function Home() {
   ];
 
   return (
-    <div style={{ background: DARK_BG, color: "#ffffff", minHeight: "100vh", fontFamily: "'Noto Sans JP', sans-serif" }}>
+    <div style={{ background: LIGHT_BG, color: TEXT_PRIMARY, minHeight: "100vh", fontFamily: "'Noto Sans JP', sans-serif" }}>
 
       {/* Hero */}
       <section style={{
         textAlign: "center",
         padding: "80px 20px 60px",
-        background: `linear-gradient(180deg, ${DARK_BG} 0%, ${DARK_CARD} 100%)`,
+        background: `linear-gradient(180deg, #ffffff 0%, ${LIGHT_BG} 100%)`,
       }}>
         <div style={{ fontSize: "64px", marginBottom: "16px" }}>⏰</div>
-        <h1 style={{ fontSize: "40px", fontWeight: 900, marginBottom: "16px", letterSpacing: "0.05em" }}>
+        <h1 style={{ fontSize: "40px", fontWeight: 900, marginBottom: "16px", letterSpacing: "0.05em", color: TEXT_PRIMARY }}>
           そろそろbot
         </h1>
-        <p style={{ fontSize: "18px", color: "rgba(255,255,255,0.7)", marginBottom: "40px", lineHeight: 1.8 }}>
+        <p style={{ fontSize: "18px", color: TEXT_SECONDARY, marginBottom: "40px", lineHeight: 1.8 }}>
           「そろそろ準備しなきゃ」を、<br />ちょうどいいタイミングで届けるLINE Bot
         </p>
         <a
@@ -39,7 +41,7 @@ export default function Home() {
             padding: "16px 48px",
             borderRadius: "50px",
             textDecoration: "none",
-            boxShadow: `0 4px 24px ${LINE_GREEN}66`,
+            boxShadow: `0 4px 24px ${LINE_GREEN}44`,
           }}
         >
           友だち追加する
@@ -48,7 +50,7 @@ export default function Home() {
 
       {/* しくみ */}
       <section style={{ padding: "60px 20px", maxWidth: "800px", margin: "0 auto" }}>
-        <h2 style={{ textAlign: "center", fontSize: "28px", fontWeight: 700, marginBottom: "40px" }}>
+        <h2 style={{ textAlign: "center", fontSize: "28px", fontWeight: 700, marginBottom: "40px", color: TEXT_PRIMARY }}>
           しくみ
         </h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "24px" }}>
@@ -58,32 +60,34 @@ export default function Home() {
             { icon: "✏️", title: "カスタム登録", desc: "自分だけのイベントも追加OK。誕生日、記念日、推しのライブ…何でも。" },
           ].map((item) => (
             <div key={item.title} style={{
-              background: DARK_CARD,
+              background: LIGHT_CARD,
               borderRadius: "16px",
               padding: "32px 24px",
               textAlign: "center",
+              boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
             }}>
               <div style={{ fontSize: "40px", marginBottom: "12px" }}>{item.icon}</div>
-              <h3 style={{ fontSize: "18px", fontWeight: 700, marginBottom: "8px" }}>{item.title}</h3>
-              <p style={{ fontSize: "14px", color: "rgba(255,255,255,0.6)", lineHeight: 1.8 }}>{item.desc}</p>
+              <h3 style={{ fontSize: "18px", fontWeight: 700, marginBottom: "8px", color: TEXT_PRIMARY }}>{item.title}</h3>
+              <p style={{ fontSize: "14px", color: TEXT_SECONDARY, lineHeight: 1.8 }}>{item.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* 通知サンプル */}
-      <section style={{ padding: "60px 20px", background: DARK_CARD }}>
+      <section style={{ padding: "60px 20px", background: "#eef2f5" }}>
         <div style={{ maxWidth: "600px", margin: "0 auto" }}>
-          <h2 style={{ textAlign: "center", fontSize: "28px", fontWeight: 700, marginBottom: "40px" }}>
+          <h2 style={{ textAlign: "center", fontSize: "28px", fontWeight: 700, marginBottom: "40px", color: TEXT_PRIMARY }}>
             こんな通知が届きます
           </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
             {notifications.map((n, i) => (
               <div key={i} style={{
-                background: "rgba(255,255,255,0.05)",
+                background: LIGHT_CARD,
                 borderRadius: "16px",
                 padding: "20px 24px",
                 borderLeft: `4px solid ${LINE_GREEN}`,
+                boxShadow: "0 1px 8px rgba(0,0,0,0.05)",
               }}>
                 <div style={{
                   fontSize: "12px",
@@ -94,7 +98,7 @@ export default function Home() {
                 }}>
                   {n.date}
                 </div>
-                <p style={{ fontSize: "15px", lineHeight: 1.8, whiteSpace: "pre-line", color: "rgba(255,255,255,0.85)" }}>
+                <p style={{ fontSize: "15px", lineHeight: 1.8, whiteSpace: "pre-line", color: TEXT_PRIMARY }}>
                   {n.text}
                 </p>
               </div>
@@ -105,7 +109,7 @@ export default function Home() {
 
       {/* コマンド */}
       <section style={{ padding: "60px 20px", maxWidth: "600px", margin: "0 auto" }}>
-        <h2 style={{ textAlign: "center", fontSize: "28px", fontWeight: 700, marginBottom: "40px" }}>
+        <h2 style={{ textAlign: "center", fontSize: "28px", fontWeight: 700, marginBottom: "40px", color: TEXT_PRIMARY }}>
           使い方
         </h2>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -116,12 +120,13 @@ export default function Home() {
             { cmd: "ヘルプ", desc: "使い方を表示します。" },
           ].map((item) => (
             <div key={item.cmd} style={{
-              background: DARK_CARD,
+              background: LIGHT_CARD,
               borderRadius: "12px",
               padding: "20px 24px",
               display: "flex",
               gap: "16px",
               alignItems: "flex-start",
+              boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
             }}>
               <span style={{
                 background: LINE_GREEN,
@@ -134,7 +139,7 @@ export default function Home() {
               }}>
                 {item.cmd}
               </span>
-              <p style={{ fontSize: "14px", lineHeight: 1.8, color: "rgba(255,255,255,0.7)", whiteSpace: "pre-line" }}>
+              <p style={{ fontSize: "14px", lineHeight: 1.8, color: TEXT_SECONDARY, whiteSpace: "pre-line" }}>
                 {item.desc}
               </p>
             </div>
@@ -146,9 +151,9 @@ export default function Home() {
       <section style={{
         textAlign: "center",
         padding: "60px 20px 80px",
-        background: `linear-gradient(180deg, ${DARK_BG} 0%, ${DARK_CARD} 100%)`,
+        background: `linear-gradient(180deg, ${LIGHT_BG} 0%, #eef2f5 100%)`,
       }}>
-        <p style={{ fontSize: "20px", fontWeight: 700, marginBottom: "24px", lineHeight: 1.8 }}>
+        <p style={{ fontSize: "20px", fontWeight: 700, marginBottom: "24px", lineHeight: 1.8, color: TEXT_PRIMARY }}>
           「あ、もう遅い…」をなくそう。
         </p>
         <a
@@ -162,7 +167,7 @@ export default function Home() {
             padding: "16px 48px",
             borderRadius: "50px",
             textDecoration: "none",
-            boxShadow: `0 4px 24px ${LINE_GREEN}66`,
+            boxShadow: `0 4px 24px ${LINE_GREEN}44`,
           }}
         >
           友だち追加する
@@ -174,7 +179,8 @@ export default function Home() {
         textAlign: "center",
         padding: "24px",
         fontSize: "12px",
-        color: "rgba(255,255,255,0.3)",
+        color: "#aaaaaa",
+        background: "#eef2f5",
       }}>
         そろそろbot
       </footer>
