@@ -13,18 +13,14 @@ type UserEvent = {
 };
 
 function verifySignature(body: string, signature: string): boolean {
-  const secret = process.env.LINE_CHANNEL_SECRET;
-  if (!secret) {
-    console.error('LINE_CHANNEL_SECRET is not set');
-    return false;
-  }
+  const secret = process.env.LINE_CHANNEL_SECRET!
   const hash = crypto
     .createHmac('SHA256', secret)
     .update(body)
-    .digest('base64');
-  console.log('Expected:', hash);
-  console.log('Received:', signature);
-  return hash === signature;
+    .digest('base64')
+  console.log('Expected:', hash)
+  console.log('Received:', signature)
+  return hash === signature
 }
 
 async function replyMessage(replyToken: string, text: string) {
@@ -158,12 +154,19 @@ async function handleMessage(userId: string, replyToken: string, text: string) {
   );
 }
 
-export async function POST(req: NextRequest) {
-  const body = await req.text();
-  const signature = req.headers.get("x-line-signature");
+export const config = {
+  api: {
+    bodyParser: false,
+  },
+}
 
-  if (!signature || !verifySignature(body, signature)) {
-    return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
+export async function POST(req: NextRequest) {
+  const buf = await req.arrayBuffer()
+  const body = Buffer.from(buf).toString('utf-8')
+  const signature = req.headers.get('x-line-signature') || ''
+
+  if (!verifySignature(body, signature)) {
+    return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
   }
 
   const data = JSON.parse(body);
