@@ -13,10 +13,17 @@ type UserEvent = {
 };
 
 function verifySignature(body: string, signature: string): boolean {
+  const secret = process.env.LINE_CHANNEL_SECRET;
+  if (!secret) {
+    console.error('LINE_CHANNEL_SECRET is not set');
+    return false;
+  }
   const hash = crypto
-    .createHmac("SHA256", CHANNEL_SECRET)
+    .createHmac('SHA256', secret)
     .update(body)
-    .digest("base64");
+    .digest('base64');
+  console.log('Expected:', hash);
+  console.log('Received:', signature);
   return hash === signature;
 }
 
