@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-noto-sans-jp), "Noto Sans JP", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
